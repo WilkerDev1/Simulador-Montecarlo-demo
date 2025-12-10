@@ -1,0 +1,11 @@
+C:\Users\capel\source\repos\proyecto final c#\montecarloprueba\obj\Debug\montecarloprueba.csproj.AssemblyReference.cache
+C:\Users\capel\source\repos\proyecto final c#\montecarloprueba\obj\Debug\MonteCarloSim.Form1.resources
+C:\Users\capel\source\repos\proyecto final c#\montecarloprueba\obj\Debug\montecarloprueba.Properties.Resources.resources
+C:\Users\capel\source\repos\proyecto final c#\montecarloprueba\obj\Debug\montecarloprueba.csproj.GenerateResource.cache
+C:\Users\capel\source\repos\proyecto final c#\montecarloprueba\obj\Debug\montecarloprueba.csproj.CoreCompileInputs.cache
+C:\Users\capel\source\repos\proyecto final c#\montecarloprueba\bin\Debug\montecarloprueba.exe.config
+C:\Users\capel\source\repos\proyecto final c#\montecarloprueba\bin\Debug\montecarloprueba.exe
+C:\Users\capel\source\repos\proyecto final c#\montecarloprueba\bin\Debug\montecarloprueba.pdb
+C:\Users\capel\source\repos\proyecto final c#\montecarloprueba\obj\Debug\montecarloprueba.exe
+C:\Users\capel\source\repos\proyecto final c#\montecarloprueba\obj\Debug\montecarloprueba.pdb
+C:\Users\capel\source\repos\proyecto final c#\montecarloprueba\obj\Debug\montecarloprueba.exe.config
