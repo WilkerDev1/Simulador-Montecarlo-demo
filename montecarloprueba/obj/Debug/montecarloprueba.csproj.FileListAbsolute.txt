@@ -9,3 +9,14 @@ C:\Users\capel\source\repos\proyecto final c#\montecarloprueba\bin\Debug\monteca
 C:\Users\capel\source\repos\proyecto final c#\montecarloprueba\obj\Debug\montecarloprueba.exe
 C:\Users\capel\source\repos\proyecto final c#\montecarloprueba\obj\Debug\montecarloprueba.pdb
 C:\Users\capel\source\repos\proyecto final c#\montecarloprueba\obj\Debug\montecarloprueba.exe.config
+C:\Users\capel\Documents\tareas\programacion paralela\proyecto final\Simulador-Montecarlo-demo\montecarloprueba\bin\Debug\montecarloprueba.exe.config
+C:\Users\capel\Documents\tareas\programacion paralela\proyecto final\Simulador-Montecarlo-demo\montecarloprueba\bin\Debug\montecarloprueba.exe
+C:\Users\capel\Documents\tareas\programacion paralela\proyecto final\Simulador-Montecarlo-demo\montecarloprueba\bin\Debug\montecarloprueba.pdb
+C:\Users\capel\Documents\tareas\programacion paralela\proyecto final\Simulador-Montecarlo-demo\montecarloprueba\obj\Debug\montecarloprueba.csproj.AssemblyReference.cache
+C:\Users\capel\Documents\tareas\programacion paralela\proyecto final\Simulador-Montecarlo-demo\montecarloprueba\obj\Debug\montecarloprueba.exe.config
+C:\Users\capel\Documents\tareas\programacion paralela\proyecto final\Simulador-Montecarlo-demo\montecarloprueba\obj\Debug\MonteCarloSim.Form1.resources
+C:\Users\capel\Documents\tareas\programacion paralela\proyecto final\Simulador-Montecarlo-demo\montecarloprueba\obj\Debug\montecarloprueba.Properties.Resources.resources
+C:\Users\capel\Documents\tareas\programacion paralela\proyecto final\Simulador-Montecarlo-demo\montecarloprueba\obj\Debug\montecarloprueba.csproj.GenerateResource.cache
+C:\Users\capel\Documents\tareas\programacion paralela\proyecto final\Simulador-Montecarlo-demo\montecarloprueba\obj\Debug\montecarloprueba.csproj.CoreCompileInputs.cache
+C:\Users\capel\Documents\tareas\programacion paralela\proyecto final\Simulador-Montecarlo-demo\montecarloprueba\obj\Debug\montecarloprueba.exe
+C:\Users\capel\Documents\tareas\programacion paralela\proyecto final\Simulador-Montecarlo-demo\montecarloprueba\obj\Debug\montecarloprueba.pdb

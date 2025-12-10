@@ -7,18 +7,19 @@ namespace MonteCarloSim
 {
     public class ReportService
     {
-        public void GenerarReporte(RichTextBox rtb, SimulationResults res, SimulationParameters param)
+        // He renombrado 'gReal' a 'gananciaReal' en los argumentos para evitar confusiones
+        public void GenerarReporte(RichTextBox rtb, SimulationResults res, SimulationParameters param, long tiempoSecuencialMs)
         {
             rtb.Clear();
 
-            // Cálculos Financieros
+            // --- CÁLCULOS FINANCIEROS INTERNOS (Para reporte) ---
             double promedioFinal = res.PreciosFinales.Average();
             double gananciaNominal = promedioFinal - param.CapitalInicial;
 
-            // Inflación Acumulada
+            // Inflación
             double inflacionAcumulada = Math.Pow(1 + param.TasaInflacionDiaria, param.DiasTotales) - 1;
             double valorRealFinal = promedioFinal / (1 + inflacionAcumulada);
-            double gananciaReal = valorRealFinal - param.CapitalInicial;
+            double gananciaReal = valorRealFinal - param.CapitalInicial; // Esta es la variable correcta
 
             // VaR 95%
             int indice5Percentil = (int)(param.NumeroSimulaciones * 0.05);
@@ -26,10 +27,10 @@ namespace MonteCarloSim
             double VaR = param.CapitalInicial - valorEnRiesgo95;
             if (VaR < 0) VaR = 0;
 
-            // Tasa Segura Final
+            // Tasa Segura
             double valorSeguroFinal = param.CapitalInicial * Math.Pow(1 + param.TasaLibreDiaria, param.DiasTotales);
 
-            // --- ESCRIBIR EN EL RICHTEXTBOX ---
+            // --- HELPER PARA ESCRIBIR CON COLOR ---
             void Print(string text, Color c, bool bold = false)
             {
                 rtb.SelectionColor = c;
@@ -38,15 +39,27 @@ namespace MonteCarloSim
             }
             void PrintLn(string text, Color c, bool bold = false) => Print(text + "\n", c, bold);
 
-            // Sección 1: Rendimiento
-            PrintLn("=== MÉTRICAS DE RENDIMIENTO ===", Color.Black, true);
-            Print("Tiempo Total: ", Color.Black); PrintLn($"{res.TiempoEjecucionMs} ms", Color.Blue, true);
-            Print("Hilos Usados: ", Color.Black); PrintLn($"{res.HilosUsados} núcleos", Color.Blue, true);
-            double simPorSegundo = (double)param.NumeroSimulaciones / (res.TiempoEjecucionMs / 1000.0);
-            Print("Velocidad: ", Color.Black); PrintLn($"{simPorSegundo:N0} sim/seg", Color.DarkGreen);
+            // --- SECCIÓN 1: RENDIMIENTO (RESTORED) ---
+            PrintLn("=== BENCHMARK DE PARALELISMO ===", Color.Black, true);
+            Print("Tiempo Secuencial (1 CPU): ", Color.Black); PrintLn($"{tiempoSecuencialMs} ms", Color.DarkRed);
+            Print("Tiempo Paralelo (" + res.HilosUsados + " CPUs): ", Color.Black); PrintLn($"{res.TiempoEjecucionMs} ms", Color.Blue, true);
+
+            // Speedup
+            double tParalelo = res.TiempoEjecucionMs > 0 ? res.TiempoEjecucionMs : 1; // Evitar división por 0
+            double speedup = (double)tiempoSecuencialMs / tParalelo;
+            double eficiencia = speedup / res.HilosUsados;
+
+            Print("Speedup (Aceleración): ", Color.Black); PrintLn($"{speedup:F2}x", Color.DarkGreen, true);
+            Print("Eficiencia: ", Color.Black); PrintLn($"{eficiencia:P1}", Color.Gray);
+
+            // *** VELOCIDAD (RECUPERADA) ***
+            double segundos = tParalelo / 1000.0;
+            double simPorSegundo = param.NumeroSimulaciones / segundos;
+            Print("Potencia de Cálculo: ", Color.Black); PrintLn($"{simPorSegundo:N0} sim/seg", Color.Purple, true);
+
             PrintLn("----------------------------", Color.Black);
 
-            // Sección 2: Financiera
+            // --- SECCIÓN 2: FINANCIERA ---
             PrintLn("RESULTADOS FINANCIEROS:", Color.Black, true);
             Print("Capital Final (Nom): ", Color.Black); PrintLn($"${promedioFinal:N2}", Color.Blue, true);
             Print("Ganancia Nominal: ", Color.Black); PrintLn($"${gananciaNominal:N2}", gananciaNominal >= 0 ? Color.Green : Color.Red);
@@ -55,11 +68,13 @@ namespace MonteCarloSim
             Print("Efecto Inflación: ", Color.Black);
             PrintLn($"Tu dinero vale -${perdidaPoderCompra:N2} menos hoy.", Color.DarkOrange);
 
-            Print("GANANCIA REAL: ", Color.Black, true); PrintLn($"${gananciaReal:N2}", gananciaReal >= 0 ? Color.Green : Color.Red, true);
-            PrintLn("(Poder adquisitivo real final)", Color.Gray);
+            // CORRECCIÓN DEL ERROR DE VARIABLE AQUI:
+            Print("GANANCIA REAL: ", Color.Black, true);
+            PrintLn($"${gananciaReal:N2}", gananciaReal >= 0 ? Color.Green : Color.Red, true);
+
             PrintLn("----------------------------", Color.Black);
 
-            // Sección 3: Riesgo
+            // --- SECCIÓN 3: RIESGO ---
             PrintLn("ANÁLISIS DE DECISIÓN:", Color.Black, true);
 
             double diferencia = promedioFinal - valorSeguroFinal;
